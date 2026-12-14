@@ -1,5 +1,15 @@
 """FastAPI application entrypoint."""
 
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+# Support both local uvicorn (cwd=backend) and Vercel (backend.app.main:app).
+_BACKEND_DIR = Path(__file__).resolve().parents[1]
+if str(_BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(_BACKEND_DIR))
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
